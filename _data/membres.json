@@ -3,10 +3,18 @@
     {
       "id": 11,
       "nom": "EMMANUEL AVOUME",
-      "fonction": "Président de l'association",
+      "fonction": "PRÉSIDENT",
       "email": "",
       "tel": "",
       "photo": "/images/uploads/1000365050.jpg"
+    },
+    {
+      "id": 117,
+      "nom": "TOGBEVI AVOUME",
+      "fonction": "VICE- PRÉSIDENT",
+      "email": "",
+      "tel": "",
+      "photo": "/images/uploads/1000365055.jpg"
     }
   ]
 }
