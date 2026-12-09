@@ -215,16 +215,87 @@ h1.hero-title em{font-style:normal;color:var(--gold)}
 .gal-prev{left:-14px}.gal-next{right:-14px}
 .gal-pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:28px}
 
+/* ============================================
+   TÉMOIGNAGES : cartes uniformes + modale + zoom photo
+   ============================================ */
 #temoignages{background:var(--white)}
-.temo-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.temo-track{
+  display:flex;gap:24px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:4px 2px 16px;align-items:stretch;
+}
 .temo-track::-webkit-scrollbar{display:none}
-.temo-card{flex:0 0 min(84vw,560px);scroll-snap-align:start;padding:0 80px 0 0;position:relative}
-.temo-q{font-size:5rem;font-weight:900;color:var(--gold);line-height:.7;margin-bottom:20px;letter-spacing:-.05em}
-.temo-txt{font-size:clamp(1.2rem,2vw,1.5rem);color:var(--navy);line-height:1.5;font-weight:500;margin-bottom:32px;letter-spacing:-.015em}
-.temo-author{display:flex;align-items:center;gap:14px}
-.temo-author img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-.temo-name{font-weight:700;font-size:.9rem;color:var(--navy)}
-.temo-role{font-size:.8rem;color:var(--grey);margin-top:2px}
+.temo-card{
+  flex:0 0 380px;scroll-snap-align:start;
+  background:var(--off);border:1px solid var(--line);
+  border-radius:20px;padding:28px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  cursor:pointer;
+  transition:transform var(--t),box-shadow var(--t),border-color var(--t);
+}
+[data-theme="dark"] .temo-card{background:rgba(255,255,255,.03)}
+.temo-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -16px rgba(10,26,58,.12);border-color:rgba(201,162,39,.45)}
+.temo-q{font-size:3rem;font-weight:900;color:var(--gold);line-height:.8;margin-bottom:14px;letter-spacing:-.05em}
+.temo-txt{
+  font-size:.96rem;color:var(--navy);line-height:1.7;font-weight:400;
+  margin-bottom:18px;
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;
+}
+.temo-more{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.82rem;font-weight:700;color:var(--gold);
+  margin-bottom:22px;transition:gap var(--t),color var(--t);
+}
+.temo-card:hover .temo-more{gap:10px;color:var(--navy)}
+.temo-author{
+  display:flex;align-items:center;gap:14px;
+  padding-top:18px;border-top:1px solid var(--line);
+  margin-top:auto;
+}
+.temo-avatar-btn{
+  position:relative;flex-shrink:0;
+  width:54px;height:54px;border-radius:50%;
+  padding:2px;border:2px solid var(--gold);
+  overflow:hidden;cursor:zoom-in;
+  transition:transform var(--t),box-shadow var(--t);
+}
+.temo-avatar-btn:hover{transform:scale(1.06);box-shadow:0 6px 18px rgba(201,162,39,.3)}
+.temo-avatar-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.temo-avatar-zoom{
+  position:absolute;inset:0;border-radius:50%;
+  background:rgba(10,26,58,.48);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;opacity:0;transition:opacity var(--t);
+}
+.temo-avatar-btn:hover .temo-avatar-zoom,.temo-avatar-btn:focus-visible .temo-avatar-zoom{opacity:1}
+.temo-name{font-weight:800;font-size:.92rem;color:var(--navy);line-height:1.3}
+.temo-role{font-size:.8rem;color:var(--grey);margin-top:3px;line-height:1.35}
+.temo-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.temo-nav{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--off);border:1px solid var(--line);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;transition:var(--t);
+}
+.temo-nav:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.temo-dots{display:flex;align-items:center;gap:8px}
+.t-dot{width:8px;height:8px;border-radius:100px;background:var(--line);transition:var(--t);cursor:pointer;padding:0}
+.t-dot.active{width:24px;background:var(--gold)}
+
+/* Modale témoignage */
+.temo-modal-head{display:flex;align-items:center;gap:18px;margin-bottom:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.temo-modal-avatar{
+  position:relative;flex-shrink:0;
+  width:78px;height:78px;border-radius:50%;
+  padding:3px;border:2px solid var(--gold);
+  cursor:zoom-in;overflow:hidden;
+  transition:transform var(--t),box-shadow var(--t);
+}
+.temo-modal-avatar:hover{transform:scale(1.04);box-shadow:0 10px 24px rgba(201,162,39,.28)}
+.temo-modal-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.temo-modal-hint{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;color:var(--gold);font-weight:600;margin-top:6px}
+.temo-modal-body{font-size:1rem;line-height:1.85;color:var(--navy);white-space:pre-line}
 
 #membres{background:var(--off)}
 [data-theme="dark"] #membres{background:transparent}
@@ -410,7 +481,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.5);padding:80px 0 32px}
   .cf .row,.volo-form .row{grid-template-columns:1fr}
   .nl-form{flex-direction:column}
   .nl-form button{justify-content:center}
-  .temo-card{flex:0 0 88vw;padding-right:20px}
+  .temo-track{gap:16px}
+  .temo-card{flex:0 0 84vw;padding:24px 22px}
+  .temo-modal-head{gap:14px}
+  .temo-modal-avatar{width:64px;height:64px}
   .gal-item{width:78vw}
   .galerie-strip{height:44vh}
   .gal-nav{width:40px;height:40px}
@@ -613,6 +687,11 @@ footer{background:var(--navy);color:rgba(255,255,255,.5);padding:80px 0 32px}
       <h2>Témoignages</h2>
     </div>
     <div class="temo-track fade" id="temo-track"></div>
+    <div class="temo-controls" id="temo-controls" style="display:none">
+      <button class="temo-nav" id="temo-prev" aria-label="Témoignage précédent"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+      <div class="temo-dots" id="temo-dots"></div>
+      <button class="temo-nav" id="temo-next" aria-label="Témoignage suivant"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
   </div>
 </section>
 
@@ -866,6 +945,26 @@ footer{background:var(--navy);color:rgba(255,255,255,.5);padding:80px 0 32px}
   </div>
 </div>
 
+<div class="modal-bg" id="temo-modal" role="dialog" aria-modal="true" aria-labelledby="tm-name">
+  <div class="modal-box">
+    <button class="modal-x" data-close="temo-modal" aria-label="Fermer"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <div class="temo-modal-head">
+      <button type="button" class="temo-modal-avatar" id="tm-avatar-btn" aria-label="Agrandir la photo">
+        <img id="tm-img" src="" alt="">
+        <span class="temo-avatar-zoom" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
+      </button>
+      <div>
+        <span class="eyebrow" style="margin-bottom:6px">Témoignage</span>
+        <h2 id="tm-name" style="font-size:1.45rem;margin-bottom:4px"></h2>
+        <p id="tm-role" style="font-size:.86rem;color:var(--grey)"></p>
+        <span class="temo-modal-hint" id="tm-zoom-hint"><i class="fas fa-search-plus" aria-hidden="true"></i> Cliquez sur la photo pour agrandir</span>
+      </div>
+    </div>
+    <div class="temo-q" aria-hidden="true" style="margin-bottom:10px">“</div>
+    <p id="tm-text" class="temo-modal-body"></p>
+  </div>
+</div>
+
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
   <button id="lb-x" aria-label="Fermer"><i class="fas fa-times" aria-hidden="true"></i></button>
   <button id="lb-p" aria-label="Photo précédente"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
@@ -881,7 +980,8 @@ const S = {
   projets:[], galerie:[], membres:[], temoignages:[], impact:[],
   galPage:0, filter:'all',
   projetsAffiches: PER_PAGE_PROJ,
-  carouselIdx:0, carouselImgs:[], lbIdx:0
+  carouselIdx:0, carouselImgs:[], lbIdx:0, lbMode:'galerie',
+  activeTemoPhoto:'', activeTemoName:''
 };
 function esc(str){
   if(str===undefined||str===null) return '';
@@ -1018,7 +1118,6 @@ function renderProjets(resetPage=true){
   observeFades();
 }
 
-/* Bouton Voir plus */
 document.getElementById('load-more')?.addEventListener('click', () => {
   S.projetsAffiches += PER_PAGE_PROJ;
   renderProjets(false);
@@ -1089,32 +1188,151 @@ function renderMembres(){
     </div>`).join('');
   observeFades();
 }
+
+/* ============================================
+   TÉMOIGNAGES : rendu cartes + navigation + dots
+   ============================================ */
 function renderTemoignages(){
   const c=document.getElementById('temo-track');
+  const controls=document.getElementById('temo-controls');
+  const dotsWrap=document.getElementById('temo-dots');
   if(!S.temoignages.length){
-    c.innerHTML=`<div class="empty"><i class="fas fa-comment-dots" aria-hidden="true"></i><p>Aucun témoignage pour l'instant.</p></div>`;
+    c.innerHTML=`<div class="empty" style="width:100%"><i class="fas fa-comment-dots" aria-hidden="true"></i><p>Aucun témoignage pour l'instant.</p></div>`;
+    controls.style.display='none';
     return;
   }
-  c.innerHTML=S.temoignages.map(t=>`
-    <div class="temo-card">
-      <div class="temo-q" aria-hidden="true">"</div>
-      <p class="temo-txt">${esc(t.texte)}</p>
-      <div class="temo-author">
-        <img src="${safeUrl(t.photo)||'https://via.placeholder.com/96/EDF2F7/8899B4?text=?'}" alt="${esc(t.nom)}">
-        <div><div class="temo-name">${esc(t.nom)}</div><div class="temo-role">${esc(t.role)}</div></div>
+  c.innerHTML=S.temoignages.map((t,i)=>{
+    const photo=safeUrl(t.photo);
+    const imgSrc=photo||'https://via.placeholder.com/120/EDF2F7/8899B4?text=?';
+    return`
+    <article class="temo-card" data-idx="${i}" role="button" tabindex="0" aria-label="Lire le témoignage complet de ${esc(t.nom)}">
+      <div>
+        <div class="temo-q" aria-hidden="true">“</div>
+        <p class="temo-txt">${esc(t.texte)}</p>
+        <span class="temo-more">Lire la suite <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
       </div>
-    </div>`).join('');
+      <div class="temo-author">
+        <button type="button" class="temo-avatar-btn" data-photo="${esc(photo)}" data-nom="${esc(t.nom)}" aria-label="Agrandir la photo de ${esc(t.nom)}">
+          <img src="${imgSrc}" alt="${esc(t.nom)}" loading="lazy">
+          ${photo?'<span class="temo-avatar-zoom" aria-hidden="true"><i class="fas fa-search-plus"></i></span>':''}
+        </button>
+        <div>
+          <div class="temo-name">${esc(t.nom)}</div>
+          <div class="temo-role">${esc(t.role)}</div>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  c.querySelectorAll('.temo-card').forEach(card=>{
+    const idx=parseInt(card.dataset.idx,10);
+    card.addEventListener('click',()=>openTemoModal(idx));
+    card.addEventListener('keydown',e=>{
+      if(e.target.closest('.temo-avatar-btn')) return;
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openTemoModal(idx);}
+    });
+  });
+
+  c.querySelectorAll('.temo-avatar-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const url=btn.dataset.photo;
+      if(url) openSingleLB(url, btn.dataset.nom);
+    });
+  });
+
+  if(S.temoignages.length > 1){
+    controls.style.display='flex';
+    dotsWrap.innerHTML=S.temoignages.map((_,i)=>
+      `<button type="button" class="t-dot${i===0?' active':''}" data-i="${i}" aria-label="Aller au témoignage ${i+1}"></button>`
+    ).join('');
+    dotsWrap.querySelectorAll('.t-dot').forEach(dot=>{
+      dot.addEventListener('click',()=>{
+        const cards=c.querySelectorAll('.temo-card');
+        const target=cards[parseInt(dot.dataset.i,10)];
+        if(target) c.scrollTo({left:target.offsetLeft - c.offsetLeft, behavior:'smooth'});
+      });
+    });
+  } else {
+    controls.style.display='none';
+  }
 }
+
+function updateTemoDots(){
+  const track=document.getElementById('temo-track');
+  const cards=track.querySelectorAll('.temo-card');
+  const dots=document.querySelectorAll('#temo-dots .t-dot');
+  if(!cards.length||!dots.length) return;
+  let active=0, minDiff=Infinity;
+  cards.forEach((card,i)=>{
+    const diff=Math.abs((card.offsetLeft - track.offsetLeft) - track.scrollLeft);
+    if(diff<minDiff){minDiff=diff;active=i;}
+  });
+  dots.forEach((d,i)=>d.classList.toggle('active', i===active));
+}
+document.getElementById('temo-track').addEventListener('scroll', updateTemoDots, {passive:true});
+document.getElementById('temo-prev').addEventListener('click',()=>{
+  const track=document.getElementById('temo-track');
+  const card=track.querySelector('.temo-card');
+  const step=(card?card.offsetWidth:360)+24;
+  track.scrollBy({left:-step,behavior:'smooth'});
+});
+document.getElementById('temo-next').addEventListener('click',()=>{
+  const track=document.getElementById('temo-track');
+  const card=track.querySelector('.temo-card');
+  const step=(card?card.offsetWidth:360)+24;
+  track.scrollBy({left:step,behavior:'smooth'});
+});
+
 function renderAll(){
   renderImpact();renderProjets();renderGalerie();renderMembres();renderTemoignages();
   observeFades();
 }
 
 /* ============================================
-   MODAL PROJET avec gestion de l'historique
+   GESTION UNIFIÉE DES MODALES & BOUTON RETOUR
    ============================================ */
-let modalOriginePush = false;
+const modalStack = [];
+let ignoreNextPop = false;
 
+function pushOverlay(id){
+  if(modalStack[modalStack.length-1] === id) return;
+  modalStack.push(id);
+  document.getElementById(id).classList.add('open');
+  document.body.classList.add('modal-open');
+  history.pushState({overlay:id, depth:modalStack.length}, '');
+}
+
+function hideOverlayDom(id){
+  const el=document.getElementById(id);
+  if(el) el.classList.remove('open');
+  if(modalStack.length === 0) document.body.classList.remove('modal-open');
+}
+
+function closeOverlay(id){
+  const idx=modalStack.lastIndexOf(id);
+  if(idx === -1){
+    hideOverlayDom(id);
+    return;
+  }
+  modalStack.splice(idx, 1);
+  hideOverlayDom(id);
+  ignoreNextPop = true;
+  history.back();
+}
+
+window.addEventListener('popstate', () => {
+  if(ignoreNextPop){
+    ignoreNextPop = false;
+    return;
+  }
+  if(modalStack.length > 0){
+    const topId = modalStack.pop();
+    hideOverlayDom(topId);
+  }
+});
+
+/* MODAL PROJET */
 function openModal(id){
   const p=S.projets.find(x=>String(x.id)===String(id));
   if(!p) return;
@@ -1140,35 +1358,32 @@ function openModal(id){
   }
   const wa=encodeURIComponent(`Projet "${p.titre||''}" — 3APLUS-TOGO`);
   document.getElementById('m-wa').href=`https://wa.me/?text=${wa}`;
-  document.getElementById('proj-modal').classList.add('open');
-  document.body.classList.add('modal-open');
+  pushOverlay('proj-modal');
   document.getElementById('proj-modal').querySelector('.modal-x').focus();
-
-  // 🔑 AJOUTE UNE ENTRÉE DANS L'HISTORIQUE (pour intercepter le bouton retour)
-  if(!modalOriginePush){
-    history.pushState({modal:'projet'}, '');
-    modalOriginePush = true;
-  }
 }
 
-function closeModal(){
-  document.getElementById('proj-modal').classList.remove('open');
-  document.body.classList.remove('modal-open');
-  // 🔑 Si la fermeture ne vient PAS d'un "popstate", on nettoie l'historique
-  if(modalOriginePush){
-    modalOriginePush = false;
-    history.back();
-  }
+/* MODAL TÉMOIGNAGE */
+function openTemoModal(idx){
+  const t=S.temoignages[idx];
+  if(!t) return;
+  const photo=safeUrl(t.photo);
+  S.activeTemoPhoto=photo;
+  S.activeTemoName=t.nom||'Volontaire';
+  document.getElementById('tm-name').textContent=t.nom||'';
+  document.getElementById('tm-role').textContent=t.role||'';
+  document.getElementById('tm-text').textContent=t.texte||'';
+  const imgEl=document.getElementById('tm-img');
+  imgEl.src=photo||'https://via.placeholder.com/160/EDF2F7/8899B4?text=?';
+  imgEl.alt=S.activeTemoName;
+  const avatarBtn=document.getElementById('tm-avatar-btn');
+  const hint=document.getElementById('tm-zoom-hint');
+  avatarBtn.style.cursor=photo?'zoom-in':'default';
+  hint.style.display=photo?'inline-flex':'none';
+  pushOverlay('temo-modal');
+  document.getElementById('temo-modal').querySelector('.modal-x').focus();
 }
-
-/* 🔑 INTERCEPTION DU BOUTON RETOUR */
-window.addEventListener('popstate', () => {
-  // Si le modal était ouvert → on le ferme proprement
-  if(document.getElementById('proj-modal').classList.contains('open')){
-    document.getElementById('proj-modal').classList.remove('open');
-    document.body.classList.remove('modal-open');
-    modalOriginePush = false;
-  }
+document.getElementById('tm-avatar-btn').addEventListener('click',()=>{
+  if(S.activeTemoPhoto) openSingleLB(S.activeTemoPhoto, S.activeTemoName);
 });
 
 function buildDots(n){
@@ -1190,46 +1405,44 @@ document.getElementById('c-next').addEventListener('click',()=>{
   updateCarousel();
 });
 
-/* LIGHTBOX */
-let lbOriginePush = false;
+/* LIGHTBOX (galerie et photo unique) */
 function openLB(idx){
+  S.lbMode='galerie';
   S.lbIdx=idx;
-  document.getElementById('lb-img').src=safeUrl(S.galerie[idx]?.url)||'';
-  document.getElementById('lb').classList.add('open');
-  document.body.classList.add('modal-open');
+  const img=document.getElementById('lb-img');
+  img.src=safeUrl(S.galerie[idx]?.url)||'';
+  img.alt=S.galerie[idx]?.legende||'Photo galerie 3APLUS-TOGO';
+  const showNav=S.galerie.length>1?'flex':'none';
+  document.getElementById('lb-p').style.display=showNav;
+  document.getElementById('lb-n').style.display=showNav;
+  pushOverlay('lb');
   document.getElementById('lb-x').focus();
-  if(!lbOriginePush){
-    history.pushState({modal:'lightbox'}, '');
-    lbOriginePush = true;
-  }
 }
-function closeLB(){
-  document.getElementById('lb').classList.remove('open');
-  document.body.classList.remove('modal-open');
-  if(lbOriginePush){
-    lbOriginePush = false;
-    history.back();
-  }
+function openSingleLB(url, alt){
+  const safe=safeUrl(url);
+  if(!safe) return;
+  S.lbMode='single';
+  const img=document.getElementById('lb-img');
+  img.src=safe;
+  img.alt=alt||'Photo 3APLUS-TOGO';
+  document.getElementById('lb-p').style.display='none';
+  document.getElementById('lb-n').style.display='none';
+  pushOverlay('lb');
+  document.getElementById('lb-x').focus();
 }
-document.getElementById('lb-x').addEventListener('click', closeLB);
+document.getElementById('lb-x').addEventListener('click', ()=>closeOverlay('lb'));
+document.getElementById('lb').addEventListener('click', e=>{
+  if(e.target === document.getElementById('lb')) closeOverlay('lb');
+});
 document.getElementById('lb-p').addEventListener('click',()=>{
-  if(!S.galerie.length) return;
+  if(S.lbMode!=='galerie'||!S.galerie.length) return;
   S.lbIdx=(S.lbIdx-1+S.galerie.length)%S.galerie.length;
   document.getElementById('lb-img').src=safeUrl(S.galerie[S.lbIdx].url);
 });
 document.getElementById('lb-n').addEventListener('click',()=>{
-  if(!S.galerie.length) return;
+  if(S.lbMode!=='galerie'||!S.galerie.length) return;
   S.lbIdx=(S.lbIdx+1)%S.galerie.length;
   document.getElementById('lb-img').src=safeUrl(S.galerie[S.lbIdx].url);
-});
-
-/* Interception popstate pour la lightbox aussi */
-window.addEventListener('popstate', () => {
-  if(document.getElementById('lb').classList.contains('open')){
-    document.getElementById('lb').classList.remove('open');
-    document.body.classList.remove('modal-open');
-    lbOriginePush = false;
-  }
 });
 
 document.getElementById('proj-filters').addEventListener('click',e=>{
@@ -1238,7 +1451,7 @@ document.getElementById('proj-filters').addEventListener('click',e=>{
   document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
   S.filter=b.dataset.cat;
-  renderProjets(); // resetPage par défaut
+  renderProjets();
 });
 document.getElementById('th-btn').addEventListener('click',()=>{
   const dk=document.documentElement.getAttribute('data-theme')==='dark';
@@ -1258,25 +1471,23 @@ document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',(
 
 /* Fermeture des modals via bouton ou clic extérieur */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{
-  const id = b.dataset.close;
-  if(id === 'proj-modal') closeModal();
+  closeOverlay(b.dataset.close);
 }));
 document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{
-  if(e.target === m){
-    if(m.id === 'proj-modal') closeModal();
-  }
+  if(e.target === m) closeOverlay(m.id);
 }));
 
 document.addEventListener('keydown',e=>{
-  if(document.getElementById('lb').classList.contains('open')){
+  const top=modalStack[modalStack.length-1];
+  if(!top) return;
+  if(e.key==='Escape'){closeOverlay(top);return;}
+  if(top==='lb' && S.lbMode==='galerie'){
     if(e.key==='ArrowLeft') document.getElementById('lb-p').click();
     if(e.key==='ArrowRight') document.getElementById('lb-n').click();
-    if(e.key==='Escape') closeLB();
   }
-  if(document.getElementById('proj-modal').classList.contains('open')){
+  if(top==='proj-modal'){
     if(e.key==='ArrowLeft') document.getElementById('c-prev').click();
     if(e.key==='ArrowRight') document.getElementById('c-next').click();
-    if(e.key==='Escape') closeModal();
   }
 });
 window.addEventListener('scroll',()=>{
