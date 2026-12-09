@@ -1,1 +1,11 @@
-{"temoignages":[]}
+{
+  "temoignages": [
+    {
+      "id": 200,
+      "nom": "BELLA",
+      "role": "VOLONTAIRE",
+      "texte": "J’ai collaboré avec l’association 3APlus à Gati sur de nombreux projets et j’ai toujours été très satisfait du travail que nous avons pu accomplir ensemble. Il s’agit d’une structure très bien organisée, compétente dans la conduite de projets variés. Ses priorités sont nobles et visent, avant tout, à améliorer le quotidien des habitants du village. C’est toujours un plaisir de travailler aux côtés de l’association 3APlus.",
+      "photo": "/images/uploads/1000373848.jpg"
+    }
+  ]
+}
