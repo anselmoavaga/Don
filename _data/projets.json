@@ -64,6 +64,20 @@
         "/images/uploads/1000321209.jpg",
         "/images/uploads/1000321208.jpg"
       ]
+    },
+    {
+      "id": 1000,
+      "titre": "CANTINE POUR TOUS",
+      "date": "20-10-2025",
+      "cat": "education",
+      "description": "Cantine pour tous : un partenariat pour l’avenir des enfants de Gati\n\nEn partenariat avec l’association française Paix et Soleil, l’association Actions Avenir Plus (3A+) participe à la création de la première cantine scolaire du village de Gati, au sein de l’EPP Gati Centre.\n\nCe projet vise à lutter contre la malnutrition infantile, à améliorer les conditions d’apprentissage de près de 450 élèves et à accompagner les familles dans le développement d’une solution alimentaire durable.\n\nConstruit avec la communauté locale, le projet mobilise différents acteurs : l’équipe éducative, la chefferie, le comité des parents d’élèves, les femmes du village et les producteurs locaux.\n\nPlusieurs étapes ont déjà été franchies, notamment la réhabilitation du bâtiment destiné à la préparation des repas et la mobilisation des futures « mamans cantines ».\n\n3A+ assure la coordination locale du projet, le suivi des activités sur le terrain et le lien avec les différents acteurs communautaires, en étroite collaboration avec Paix et Soleil.\n\nL’ouverture de la cantine scolaire est prévue pour la rentrée 2028.\n\nÀ travers ce partenariat, nos deux associations partagent une ambition commune : construire des solutions durables avec les populations locales et offrir aux enfants de meilleures conditions pour apprendre, grandir et construire leur avenir.",
+      "images": [
+        "/images/uploads/1000376216.jpg",
+        "/images/uploads/1000376215.jpg",
+        "/images/uploads/1000376213.jpg",
+        "/images/uploads/1000376214.jpg",
+        "/images/uploads/1000376226.jpg"
+      ]
     }
   ]
 }
